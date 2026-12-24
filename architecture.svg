@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1830" height="930" viewBox="0 0 1830 930" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+    <marker id="side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6675"/></marker>
+  </defs>
+  <rect width="1830" height="930" fill="#ffffff"/>
+
+  <text x="40" y="58" font-size="38" font-weight="700" fill="#111827">Inventory App: server-based test architecture</text>
+  <text x="40" y="96" font-size="23" fill="#4b5563">Load balancer, EC2 and RDS in one AWS account</text>
+
+  <rect x="40" y="126" width="1750" height="770" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="64" y="164" font-size="22" font-weight="600" fill="#334155">AWS account, region us-east-1</text>
+  <rect x="515" y="180" width="1257" height="618" rx="12" fill="#ffffff" stroke="#3f8f5f" stroke-width="2"/>
+  <text x="1750" y="214" font-size="21" font-weight="600" fill="#2f6f49" text-anchor="end">Private network (Amazon VPC), two Availability Zones</text>
+
+  <!-- supporting arrows -->
+  <g fill="none" stroke="#5b6675" stroke-width="2.5" stroke-dasharray="8 6">
+    <path d="M370 300H536" marker-end="url(#side)"/>
+    <path d="M685 360V498" marker-end="url(#side)"/>
+    <path d="M1605 520V631" marker-end="url(#side)"/>
+  </g>
+  <!-- main arrows -->
+  <g fill="none" stroke="#1f2937" stroke-width="4">
+    <path d="M830 577H915V455H995" marker-end="url(#main)"/>
+    <path d="M915 577V700H995" marker-end="url(#main)"/>
+    <path d="M1290 440H1455" marker-end="url(#main)"/>
+    <path d="M1290 700H1375V485H1455" marker-end="url(#main)"/>
+  </g>
+  <g font-size="21" fill="#1f2937">
+    <text x="440" y="285" text-anchor="middle">every 1 min</text>
+    <text x="703" y="436">sends about 10 requests/min</text>
+    <text x="935" y="584">splits requests</text>
+    <text x="1372" y="424" text-anchor="middle">reads, writes</text>
+    <text x="1360" y="584" text-anchor="end">reads, writes</text>
+    <text x="1621" y="584">copies data</text>
+  </g>
+
+  <!-- supporting boxes -->
+  <g fill="#ffffff" stroke="#94a3b8" stroke-width="2">
+    <rect x="80" y="230" width="290" height="130" rx="10"/>
+    <rect x="540" y="230" width="290" height="130" rx="10"/>
+    <rect x="1460" y="635" width="290" height="130" rx="10"/>
+  </g>
+  <!-- main boxes -->
+  <g stroke-width="4">
+    <rect x="540" y="502" width="290" height="150" rx="10" fill="#f5f0ff" stroke="#7c3aed"/>
+    <rect x="1000" y="390" width="290" height="130" rx="10" fill="#fff5eb" stroke="#d9660a"/>
+    <rect x="1000" y="635" width="290" height="130" rx="10" fill="#fff5eb" stroke="#d9660a"/>
+    <rect x="1460" y="390" width="290" height="130" rx="10" fill="#eef4ff" stroke="#2f5fd0"/>
+  </g>
+
+  <g text-anchor="middle">
+    <g font-size="25" font-weight="700" fill="#111827">
+      <text x="225" y="275">Traffic schedule</text>
+      <text x="685" y="275">Load generator</text>
+      <text x="1605" y="680">Standby database</text>
+    </g>
+    <g font-size="27" font-weight="700" fill="#111827">
+      <text x="685" y="551">Load balancer</text>
+      <text x="1145" y="436">App server 1</text>
+      <text x="1145" y="681">App server 2</text>
+      <text x="1605" y="436">Inventory database</text>
+    </g>
+    <g font-size="21" font-weight="600">
+      <text x="225" y="306" fill="#a3195b">EventBridge Scheduler</text>
+      <text x="685" y="306" fill="#b45309">AWS Lambda</text>
+      <text x="685" y="585" fill="#6d28d9">Application Load Balancer</text>
+      <text x="1145" y="468" fill="#b45309">Amazon EC2</text>
+      <text x="1145" y="713" fill="#b45309">Amazon EC2</text>
+      <text x="1605" y="468" fill="#2450b5">Amazon RDS PostgreSQL</text>
+      <text x="1605" y="711" fill="#2450b5">Amazon RDS PostgreSQL</text>
+    </g>
+    <g font-size="19" fill="#4b5563">
+      <text x="225" y="336">weekdays, 9 am to 7 pm IST</text>
+      <text x="685" y="336">acts as the app's users</text>
+      <text x="685" y="620">internal, not on the internet</text>
+      <text x="1145" y="498">zone A, stock app</text>
+      <text x="1145" y="743">zone B, stock app</text>
+      <text x="1605" y="498">zone A, stores stock records</text>
+      <text x="1605" y="741">zone B, takes over on failure</text>
+    </g>
+  </g>
+
+  <!-- key -->
+  <g font-size="20" fill="#334155">
+    <path d="M80 848H140" stroke="#1f2937" stroke-width="4" marker-end="url(#main)"/>
+    <text x="158" y="855">Main request path</text>
+    <path d="M400 848H460" stroke="#5b6675" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#side)"/>
+    <text x="478" y="855">Supporting: test traffic and database copy</text>
+    <text x="1750" y="855" text-anchor="end"><tspan font-weight="600">Tags:</tspan> 8 mandatory tags, including product = inventory-app</text>
+  </g>
+</svg>
