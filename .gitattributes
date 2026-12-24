@@ -1,0 +1,3 @@
+# Files that go into the servers' boot script: a line-ending change would replace the servers.
+*.tftpl text eol=lf
+src/server/*.py text eol=lf
