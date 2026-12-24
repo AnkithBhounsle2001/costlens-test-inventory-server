@@ -20,6 +20,7 @@ resource "azurerm_subnet" "db" {
   resource_group_name  = local.resource_group_name
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = ["10.20.2.0/24"]
+  service_endpoints    = ["Microsoft.Storage"] # Azure adds it for PostgreSQL
 
   delegation {
     name = "postgres"

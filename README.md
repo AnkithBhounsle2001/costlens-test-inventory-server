@@ -8,7 +8,7 @@ A load generator acts as the stock team on weekdays, 9 am to 7 pm IST. The AWS d
 | Part | Azure service | File |
 |---|---|---|
 | Network: subnets for the servers, the database and the load generator; nothing reachable from the internet | Virtual network, network security group, private DNS zone | `network.tf` |
-| Two app servers in zones 1 and 2, behind an internal load balancer | Linux virtual machines (Ubuntu 24.04), Standard Load Balancer | `servers.tf`, `cloud-init.yaml.tftpl`, `src/server/` |
+| Two app servers in zones 1 and 2, behind an internal load balancer | Linux virtual machines (Ubuntu 24.04 on Arm, D2pls_v6), Standard Load Balancer | `servers.tf`, `cloud-init.yaml.tftpl`, `src/server/` |
 | Inventory database | Azure Database for PostgreSQL Flexible Server | `database.tf` |
 | Load generator | Azure Functions, Flex Consumption plan, joined to the virtual network | `loadgen.tf`, `src/loadgen/` |
 | Logs and metrics | Log Analytics, Application Insights, boot diagnostics | `main.tf` |
@@ -51,7 +51,8 @@ Every resource that supports tags gets these, set once in `variables.tf`: `env`,
 - These resource providers registered in the subscription: `Microsoft.Compute`, `Microsoft.Network`,
   `Microsoft.DBforPostgreSQL`, `Microsoft.Web`, `Microsoft.App`, `Microsoft.Storage`, `Microsoft.Insights`,
   `Microsoft.OperationalInsights`, `Microsoft.ManagedIdentity`, `Microsoft.Consumption`.
-- Quota for 2 vCPUs of the B-series in the region: `az vm list-usage -l centralindia -o table`.
+- Quota for 4 vCPUs of the Dplsv6 family in the region, and the size allowed in zones 1 and 2:
+  `az vm list-usage -l centralindia -o table` and `az vm list-skus -l centralindia --size Standard_D2pls_v6 --all -o table`.
 
 ## Deploy
 

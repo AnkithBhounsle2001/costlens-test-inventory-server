@@ -39,7 +39,7 @@ variable "budget_email" {
 variable "monthly_budget" {
   description = "Monthly budget for the resource group, in the subscription's billing currency."
   type        = number
-  default     = 10000
+  default     = 15000
 
   validation {
     condition     = var.monthly_budget > 0
@@ -48,9 +48,9 @@ variable "monthly_budget" {
 }
 
 variable "server_size" {
-  description = "Size of each app server."
+  description = "Size of each app server. Arm-based sizes need the Arm image, see servers.tf."
   type        = string
-  default     = "Standard_B1ms"
+  default     = "Standard_D2pls_v6"
 }
 
 variable "traffic_enabled" {
