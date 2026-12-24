@@ -1,0 +1,40 @@
+#cloud-config
+# Installs the inventory app as a service on first boot.
+package_update: true
+packages:
+  - python3-psycopg2
+
+write_files:
+  - path: /opt/inventory/inventory.py
+    encoding: b64
+    content: ${inventory_py}
+  - path: /opt/inventory/app.py
+    encoding: b64
+    content: ${app_py}
+  - path: /etc/inventory.env
+    permissions: "0644"
+    content: |
+      DB_HOST=${db_host}
+      DB_NAME=${db_name}
+      DB_USER=${db_user}
+      IDENTITY_CLIENT_ID=${client_id}
+  - path: /etc/systemd/system/inventory.service
+    content: |
+      [Unit]
+      Description=Inventory app
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      EnvironmentFile=/etc/inventory.env
+      ExecStart=/usr/bin/python3 /opt/inventory/app.py
+      Restart=always
+      RestartSec=5
+      DynamicUser=yes
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now inventory.service
